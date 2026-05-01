@@ -1,51 +1,120 @@
-# 🥩 Meat Spoilage Detection System (Unified Pipeline)
+# 🥩 Meat Spoilage Detection System
 
-## 📌 Project Overview
-
-The **Meat Spoilage Detection System** is an AI-based application designed to classify meat as **Fresh** or **Spoiled** using deep learning techniques. The project combines a **custom CNN model** for prediction and **MobileNetV2-based Grad-CAM** for visual explainability.
-
-This system provides both:
-
-* Accurate classification
-* Visual interpretation of model decisions
+### *AI-Driven Food Quality Assessment using Deep Learning & Explainable AI*
 
 ---
 
-## 🚀 Key Features
+## 📌 Abstract
 
-* ✅ Custom CNN model for meat classification
-* 🔍 Grad-CAM visualization using MobileNetV2
-* ⚡ FastAPI backend for serving predictions
-* 🌐 Interactive frontend (HTML, CSS, JavaScript)
-* 🎨 Animated UI with glowing verdict display
-* 🔄 Unified pipeline execution using `.bat` script
+Food spoilage detection is a critical challenge in ensuring **public health, food safety, and supply chain efficiency**. Traditional methods rely on manual inspection, which is subjective, time-consuming, and error-prone.
+
+This project presents an **AI-powered Meat Spoilage Detection System** that leverages a **Custom Convolutional Neural Network (CNN)** for classification and **Grad-CAM with MobileNetV2** for explainability. The system is deployed using a **FastAPI backend** and an **interactive frontend**, forming a complete end-to-end intelligent application.
 
 ---
 
-## 🧠 Tech Stack
+## 🎯 Objectives
 
-### 🔹 Machine Learning
+* Develop an automated system to classify meat as **Fresh or Spoiled**
+* Improve decision reliability using **Explainable AI (XAI)**
+* Provide a **real-time, user-friendly interface**
+* Enable **scalable deployment** for industrial and commercial use
 
-* TensorFlow / Keras
-* CNN (Custom Architecture)
-* MobileNetV2 (Transfer Learning for Grad-CAM)
+---
 
-### 🔹 Backend
+## 🌍 Real-World Applications
 
-* FastAPI
-* Uvicorn
+* 🏭 **Food Processing Industries** – Automated quality inspection
+* 🛒 **Retail & Supermarkets** – Shelf-life monitoring
+* 🚚 **Cold Chain Logistics** – Spoilage detection during transport
+* 🍽️ **Restaurants & Hotels** – Food safety compliance
+* 🧪 **Food Research Labs** – Dataset-driven analysis
 
-### 🔹 Frontend
+---
 
-* HTML
-* CSS
-* JavaScript
+## 🧠 System Architecture
 
-### 🔹 Tools & Libraries
+### 🔹 High-Level Workflow
 
-* NumPy
-* OpenCV
-* PIL (Python Imaging Library)
+1. Image Acquisition (User Upload)
+2. Preprocessing (Resizing, Normalization)
+3. CNN-Based Classification
+4. Grad-CAM Heatmap Generation
+5. API Response Delivery
+6. Frontend Visualization
+
+---
+
+### 🔹 Architecture Diagram (Conceptual)
+
+```
+User → Frontend (HTML/CSS/JS)
+      ↓
+FastAPI Backend (Uvicorn)
+      ↓
+Custom CNN Model → Prediction
+      ↓
+MobileNetV2 → Grad-CAM Heatmap
+      ↓
+Response → UI Display
+```
+
+---
+
+## 🧪 Methodology
+
+### 🔹 Dataset
+
+* Labeled dataset containing:
+
+  * Fresh Meat Images
+  * Spoiled Meat Images
+* Preprocessing:
+
+  * Image resizing
+  * Normalization
+  * Data augmentation (if applied)
+
+---
+
+### 🔹 Model 1: Custom CNN (Primary Classifier)
+
+* Designed specifically for **texture and color-based classification**
+* Architecture includes:
+
+  * Convolutional layers
+  * ReLU activation
+  * MaxPooling
+  * Fully Connected layers
+* Optimized for:
+
+  * Lightweight inference
+  * High accuracy on domain-specific data
+
+---
+
+### 🔹 Model 2: MobileNetV2 + Grad-CAM (Explainability)
+
+* Pre-trained **MobileNetV2** used for feature extraction
+* Grad-CAM generates:
+
+  * Visual heatmaps
+  * Region-of-interest highlighting
+* Purpose:
+
+  * Improve model transparency
+  * Assist in debugging and trust-building
+
+---
+
+## ⚙️ Tech Stack
+
+| Layer      | Technology Used       |
+| ---------- | --------------------- |
+| ML/DL      | TensorFlow, Keras     |
+| Backend    | FastAPI, Uvicorn      |
+| Frontend   | HTML, CSS, JavaScript |
+| Libraries  | NumPy, OpenCV, PIL    |
+| Deployment | Local / Cloud-ready   |
 
 ---
 
@@ -55,18 +124,18 @@ This system provides both:
 Meat-Spoilage-Unified-Pipeline/
 │
 ├── backend/
-│   ├── main.py                # FastAPI app
-│   ├── model/                # CNN model files
-│   └── gradcam.py            # Grad-CAM implementation
+│   ├── main.py                # API endpoints
+│   ├── model/                # Trained CNN model
+│   └── gradcam.py            # Explainability module
 │
 ├── frontend/
 │   ├── index.html
 │   ├── style.css
 │   └── script.js
 │
-├── static/                   # Images & assets
-├── requirements.txt          # Dependencies
-├── start_meatscan.bat          # Unified execution script
+├── static/                   # Assets
+├── requirements.txt
+├── start_meatscan.bat
 └── README.md
 ```
 
@@ -74,97 +143,126 @@ Meat-Spoilage-Unified-Pipeline/
 
 ## ⚙️ Installation & Setup
 
-### 1️⃣ Clone the Repository
+### 🔹 Prerequisites
+
+* Python **3.10–3.11**
+* pip
+* Git
+
+---
+
+### 🔹 Setup Instructions
 
 ```bash
 git clone https://github.com/yashraj2523/meat-spoilage-detection.git
 cd meat-spoilage-detection
 ```
 
-### 2️⃣ Install Dependencies
+---
+
+### 🔹 Virtual Environment
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+---
+
+### 🔹 Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### ⚠️ Important Note
+Or manually:
 
-Ensure you are using a compatible Python version (recommended: **Python 3.10–3.11**) since newer versions like 3.14 may cause compatibility issues with TensorFlow.
+```bash
+pip install fastapi uvicorn tensorflow keras numpy opencv-python pillow python-multipart
+```
 
 ---
 
-## ▶️ Running the Application
+## ▶️ Execution
 
-### Option 1: Using Batch File (Recommended)
+### 🔹 Automated Run
 
 ```bash
 start_meatscan.bat
 ```
 
-### Option 2: Manual Run
-
-#### Start Backend
+### 🔹 Manual Execution
 
 ```bash
 uvicorn backend.main:app --reload
 ```
 
-#### Open Frontend
+Open:
 
-* Open `index.html` in your browser
-
----
-
-## 📸 How It Works
-
-1. User uploads a meat image
-2. Image is sent to backend API
-3. CNN model predicts:
-
-   * Fresh ✅
-   * Spoiled ❌
-4. Grad-CAM generates heatmap visualization
-5. Results are displayed with animated UI
+```
+frontend/index.html
+```
 
 ---
 
-## 📊 Model Details
+## 📊 Results & Output
 
-### 🔹 Custom CNN
+* Classification Output:
 
-* Designed specifically for meat texture classification
-* Trained on labeled dataset (Fresh vs Spoiled)
-* Lightweight and efficient
-
-### 🔹 MobileNetV2 (Grad-CAM)
-
-* Used only for visualization
-* Highlights important regions influencing prediction
-
----
-
-## 🧪 Example Output
-
-* Prediction: **Fresh / Spoiled**
+  * Fresh / Spoiled
 * Confidence Score
-* Heatmap Overlay (Grad-CAM)
+* Grad-CAM Heatmap Overlay
 
 ---
 
-## ⚠️ Known Issues
+## 📈 Performance Considerations
 
-* TensorFlow may not support Python 3.14
-* Ensure correct dependency versions
-* GPU support requires CUDA setup
+* CNN optimized for:
+
+  * Low latency inference
+  * Reduced computational overhead
+* Grad-CAM executed only during visualization phase
+* Suitable for:
+
+  * Edge deployment (with optimization)
+  * Cloud APIs
 
 ---
 
-## 📈 Future Improvements
+## 🔒 Security & Reliability
 
-* Mobile app integration
-* Real-time camera detection
-* Cloud deployment (AWS / Firebase)
-* Dataset expansion for higher accuracy
+* Input validation handled via FastAPI
+* Modular architecture ensures maintainability
+* Supports scaling with API-based deployment
+
+---
+
+## ⚠️ Limitations
+
+* Performance depends on dataset quality
+* Environmental variations (lighting, angle) affect accuracy
+* Requires GPU for faster processing (optional)
+
+---
+
+## 🔮 Future Enhancements
+
+* 📱 Mobile Application Integration
+* ☁️ Cloud Deployment (AWS / Azure / GCP)
+* 🎥 Real-time Video Detection
+* 🧠 Advanced Models (EfficientNet, Vision Transformers)
+* 📊 Dashboard Analytics
+
+---
+
+## 🧾 Academic Contribution
+
+This project demonstrates:
+
+* Practical implementation of **Deep Learning in Food Safety**
+* Integration of **Explainable AI (Grad-CAM)**
+* End-to-end system development using **ML + Web Technologies**
+* Real-world applicability in **industrial automation**
 
 ---
 
@@ -172,20 +270,20 @@ uvicorn backend.main:app --reload
 
 **Yashwanth R**
 M.Tech Software Engineering
-Full Stack Developer | AI/ML Enthusiast
+AI/ML | Full Stack | Cloud
 
 ---
 
 ## 📄 License
 
-This project is for academic and research purposes.
+For academic and research purposes only.
 
 ---
 
-## ⭐ Acknowledgment
+## ⭐ Conclusion
 
-Special thanks to research papers and open-source libraries that contributed to model development and system design.
+This system bridges the gap between **AI research and real-world deployment**, offering a scalable and intelligent solution for **automated meat quality assessment**.
 
 ---
 
-💡 *This project demonstrates the practical application of AI in food safety and quality assessment.*
+💡 *“From raw data to real-world impact — AI ensuring safer food systems.”*
