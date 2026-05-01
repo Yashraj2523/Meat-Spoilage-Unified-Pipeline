@@ -66,7 +66,7 @@ Meat-Spoilage-Unified-Pipeline/
 │
 ├── static/                   # Images & assets
 ├── requirements.txt          # Dependencies
-├── run_pipeline.bat          # Unified execution script
+├── start_meatscan.bat          # Unified execution script
 └── README.md
 ```
 
@@ -98,7 +98,7 @@ Ensure you are using a compatible Python version (recommended: **Python 3.10–3
 ### Option 1: Using Batch File (Recommended)
 
 ```bash
-run_pipeline.bat
+start_meatscan.bat
 ```
 
 ### Option 2: Manual Run
